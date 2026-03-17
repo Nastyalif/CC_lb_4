@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <title>Перевірка обчислень з плаваючою комою</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>Перевірка результатів лабораторної роботи №4</h1>
+      <p class="subtitle">
+        Введіть свої дані (числа A та B) та перевірте проміжні результати:
+        двійкове подання, нормалізація, операції додавання та похибка.
+      </p>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>1. Вхідні дані</h2>
+        <div class="field">
+          <label for="aInput">Число A (десяткове, наприклад 23.53):</label>
+          <input id="aInput" type="number" step="0.0000001" />
+        </div>
+        <div class="field">
+          <label for="bInput">Число B (десяткове, наприклад -29.29):</label>
+          <input id="bInput" type="number" step="0.0000001" />
+        </div>
+
+        <div class="field field-inline">
+          <div>
+            <label for="mantissaBits">Кількість бітів мантиси m:</label>
+            <input id="mantissaBits" type="number" min="2" max="32" value="10" />
+          </div>
+          <div>
+            <label for="fracBits">К-сть бітів дробової частини при виводі:</label>
+            <input id="fracBits" type="number" min="1" max="32" value="10" />
+          </div>
+        </div>
+
+        <button id="convertBtn" class="btn primary">
+          Обчислити двійкове подання та нормалізацію (A і B)
+        </button>
+        <p class="hint">
+          Ця частина відповідає пунктам 3.1–3.2 методички (перехід у двійкову
+          систему та приведення до нормалізованого вигляду).
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>2. Двійкове подання A і B</h2>
+        <div class="results-block">
+          <h3>Число A</h3>
+          <pre id="aBinary" class="code-block placeholder">Немає даних</pre>
+        </div>
+        <div class="results-block">
+          <h3>Число B</h3>
+          <pre id="bBinary" class="code-block placeholder">Немає даних</pre>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3. Нормалізований вигляд (знак, порядок, мантиса)</h2>
+        <div class="results-block">
+          <h3>A₂</h3>
+          <pre id="aNorm" class="code-block placeholder">Немає даних</pre>
+        </div>
+        <div class="results-block">
+          <h3>B₂</h3>
+          <pre id="bNorm" class="code-block placeholder">Немає даних</pre>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>4. Операції над числами A та B</h2>
+        <p class="hint">
+          Аналог розділу 3.4: виконуються чотири варіанти додавання з різними
+          знаками чисел.
+        </p>
+
+        <div class="operations">
+          <button class="btn" data-op="pp">(+A) + (+B)</button>
+          <button class="btn" data-op="pn">(+A) + (-B)</button>
+          <button class="btn" data-op="np">(-A) + (+B)</button>
+          <button class="btn" data-op="nn">(-A) + (-B)</button>
+        </div>
+
+        <div class="results-block">
+          <h3>Результат обраної операції</h3>
+          <pre id="opResult" class="code-block placeholder">Спочатку оберіть операцію</pre>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>5. Похибка відтворення результату</h2>
+        <p class="hint">
+          Введіть точне значення (наприклад ±5.76) та результат у вашому
+          варіанті (наприклад ±5.78125), щоб перевірити абсолютну та відносну
+          похибку, як у п.3.5.
+        </p>
+
+        <div class="field">
+          <label for="xExact">Точне значення X<sub>вихідне</sub>:</label>
+          <input id="xExact" type="number" step="0.0000001" />
+        </div>
+        <div class="field">
+          <label for="xApprox">Отриманий результат X<sub>отримане</sub>:</label>
+          <input id="xApprox" type="number" step="0.0000001" />
+        </div>
+
+        <button id="errorBtn" class="btn">
+          Обчислити абсолютну та відносну похибку
+        </button>
+
+        <div class="results-block">
+          <pre id="errorResult" class="code-block placeholder">Немає даних</pre>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
